@@ -1,0 +1,134 @@
+AUTO RICKSHAW RAJA - VOICE RECORDING SCRIPT
+===========================================
+
+HOW TO RECORD
+  * Use your phone's voice recorder app. Any format is fine (m4a, mp3,
+    wav, ogg, opus from WhatsApp...). I convert everything with ffmpeg.
+  * ONE line per file. Name each file exactly like the ID below, e.g.
+        aunty_crash_1.m4a
+  * Quiet room, phone ~20 cm from your mouth, no fan / TV in background.
+  * Leave half a second of silence before and after. I trim it.
+  * ACT IT OUT! Over the top is good - this is a Bollywood auto game.
+    Record each line 2-3 times if you like and keep the best take.
+  * Different people for different characters = much better. At least
+    try a different voice for Aunty-ji, the Tourist and the Film Star.
+  * You don't have to record everything. Any line without a file just
+    stays as on-screen text like now. Start with the [*] lines.
+  * Put all files in one folder and copy it to:
+        ~/c-projects/auto360/game/voices/raw/
+
+  The pickup lines in the game say the destination ("Bhaiya, Station
+  chaloge?"). Voices can't say every place name, so record them WITHOUT
+  the place - the name still appears on screen.
+
+-------------------------------------------------------------------------
+COMMUTER  (normal guy/girl going to work, polite, a bit tired)
+-------------------------------------------------------------------------
+[*] commuter_hail_1     Bhaiya, chaloge?
+    commuter_hail_2     Meter se chalna, haan!
+[*] commuter_crash_1    Arre! Dekh ke chalao!
+    commuter_crash_2    Kya kar rahe ho bhai?
+    commuter_stunt_1    Arre waah, bhaiya!
+    commuter_stunt_2    Theek hai, theek hai...
+    commuter_hurry_1    Thoda jaldi, bhaiya.
+    commuter_hurry_2    Kitna time lagega?
+[*] commuter_happy_1    Badhiya chalate ho!
+    commuter_happy_2    Shukriya bhaiya!
+    commuter_meh        Hmm. Theek hai.
+
+-------------------------------------------------------------------------
+OFFICE BABU  (stressed corporate guy, fast talker, on the phone)
+-------------------------------------------------------------------------
+[*] office_hail_1       Late for office! Jaldi!
+    office_hail_2       Boss will kill me! Chalo chalo!
+[*] office_crash_1      My laptop!! Careful!
+    office_crash_2      Insurance nahi hai mera!
+    office_stunt_1      Yes! Faster!
+    office_stunt_2      Shortcut! Good!
+[*] office_hurry_1      FASTER! Meeting at 10!
+    office_hurry_2      Signal toh tod do yaar!
+    office_happy_1      Made it! Keep the change!
+    office_happy_2      Promotion pakka! Thanks!
+
+-------------------------------------------------------------------------
+AUNTY-JI  (dramatic aunty with shopping bags - the star of the show)
+-------------------------------------------------------------------------
+[*] aunty_hail_1        Beta, chalo. Aaram se, haan?
+    aunty_hail_2        Eggs hain bag mein, beta.
+[*] aunty_crash_1       Hai Ram! Mere eggs!
+[*] aunty_crash_2       Beta, DHIRE! Dhire chalao!
+    aunty_stunt_1       Bhagwan bachaaye!
+[*] aunty_stunt_2       Tumhari mummy ko bataungi!
+    aunty_hurry_1       Koi jaldi nahi, beta.
+    aunty_hurry_2       Aaram se, haan.
+[*] aunty_happy_1       Jeete raho beta! Ladoo lo.
+    aunty_happy_2       Kitne sanskaari driver ho!
+    aunty_pothole       Ouch! Gaddha dekho, beta!
+
+-------------------------------------------------------------------------
+COLLEGE BRO  (hyper, loves speed, says "bhai" every sentence)
+-------------------------------------------------------------------------
+[*] college_hail_1      Bro! Full speed!
+    college_hail_2      Bhai stunt dikha!
+    college_crash_1     Ouch! Bhai OP crash!
+    college_crash_2     Haha bach gaye!
+[*] college_stunt_1     WOOO! Bhai OP!
+    college_stunt_2     Insta pe daalunga!
+[*] college_hurry_1     Bhai bullock cart hai kya?
+    college_hurry_2     Thoda tez, bro!
+    college_happy_1     Legend driver! 5 stars!
+    college_happy_2     Bhai tu toh hero hai!
+
+-------------------------------------------------------------------------
+TOURIST  (foreign tourist, amazed by everything, English accent)
+-------------------------------------------------------------------------
+[*] tourist_hail_1      Namaste! Please, can you take me?
+    tourist_hail_2      Is this the right way?
+[*] tourist_crash_1     Oh my god!
+    tourist_crash_2     Is this normal here?!
+    tourist_stunt_1     Wow! Like a movie!
+    tourist_stunt_2     Incredible!!
+    tourist_hurry_1     Are we lost?
+    tourist_hurry_2     How much longer?
+[*] tourist_happy_1     Incredible India! Big tip!
+    tourist_happy_2     Best tuk-tuk ever!
+
+-------------------------------------------------------------------------
+FILM STAR  (vain Bollywood hero, sunglasses at night, calls you darling)
+-------------------------------------------------------------------------
+[*] star_hail_1         Shh, it's me! Quick, drive!
+    star_hail_2         Paparazzi! Chalo, chalo!
+    star_crash_1        My face is my fortune!
+[*] star_crash_2        Darling, NO!
+[*] star_stunt_1        Just like my action film!
+    star_stunt_2        Bilkul hero style!
+    star_hurry_1        My shoot starts soon!
+    star_hurry_2        Darling, chop chop!
+[*] star_happy_1        You're a STAR, darling!
+    star_happy_2        Autograph for you!
+
+-------------------------------------------------------------------------
+SETH-JI  (the auto owner, greedy, deep voice, counts money)
+-------------------------------------------------------------------------
+[*] seth_rent           Kiraaya laaya? Nikaal paise!
+[*] seth_paid           Shabaash! Kal bhi time pe dena.
+[*] seth_strike         Paise nahi? Aakhri chance hai tera!
+    seth_gameover       Bas! Chaabi wapas de. Auto meri hai!
+
+-------------------------------------------------------------------------
+PAPPU  (garage mechanic, friendly, chewing paan)
+-------------------------------------------------------------------------
+[*] pappu_welcome       Aao aao! Pappu Auto Works mein swagat hai!
+    pappu_buy           Ekdum mast! Ab dekh kaise bhaagega!
+    pappu_broke         Paise kam hain, boss. Pehle kamaao!
+
+-------------------------------------------------------------------------
+STREET / MISC  (anyone)
+-------------------------------------------------------------------------
+    street_traffic      Abey! Side de!
+    street_cow          Arre, gaay hai! Ruko!
+    pump_full           Tank full! Chalo!
+    fuel_empty          CNG khatam! Ab dhakka lagao!
+    dj_filmi            Aap sun rahe hain Filmi Sitar FM!
+    dj_bhangra          Balle balle! Bhangra Beats!
+    title               Auto Rickshaw... RAJA!
