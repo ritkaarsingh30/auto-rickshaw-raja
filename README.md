@@ -19,7 +19,12 @@ Beats*). The whole game is a single ~350 KB file.
 > stock Xbox 360. It isn't an XEX, so it can't be launched as a title from
 > Aurora/FSD.
 
-## Download & play
+## ▶ Play in your browser
+
+**[Play Auto Rickshaw Raja now](https://ritkaarsingh30.github.io/auto-rickshaw-raja/)**: no install, keyboard or gamepad, sound on.
+The browser version is v1.0 compiled to WebAssembly (source on the [`web-v1.0`](../../tree/web-v1.0) branch).
+
+## Download & play on Xbox 360
 
 Grab `xenon.elf` (or the `.iso`) from the [**Releases**](../../releases) page.
 
