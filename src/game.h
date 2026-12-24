@@ -26,6 +26,10 @@ int  game_frame(const Input *in, float dt);
 /* controller rumble request 0..1 (platform applies it) */
 extern float g_rumble;
 
+/* 1 = show keyboard keys in on-screen hints (browser build sets this when
+ * the player uses the keyboard), 0 = controller buttons */
+extern int g_kbd_prompts;
+
 /* audio: interleaved stereo int16 in host byte order, 48 kHz */
 #define AUDIO_RATE 48000
 void audio_render(int16_t *out, int frames);

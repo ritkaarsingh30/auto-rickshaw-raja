@@ -2,3 +2,6 @@ build/
 out/
 voices/raw/
 *.o
+web/game.js
+web/game.wasm
+dist/

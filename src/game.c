@@ -46,6 +46,8 @@ static float shake;
 static float rain, rain_target, rain_timer;
 static int radio = 1;
 float g_rumble;
+int g_kbd_prompts;
+#define KP(kbd, pad) (g_kbd_prompts ? (kbd) : (pad))
 
 /* upgrades */
 static int up_engine, up_handling, up_horn, up_tank, up_shocks, paint;
@@ -1548,6 +1550,12 @@ static void draw_scene(int title)
 
 static void button_icon(int x, int y, char b)
 {
+    if (g_kbd_prompts && b == 'A') {     /* keyboard: an "E" key cap */
+        gfx_rect(x - 5, y - 5, 11, 11, 0x505058);
+        gfx_rect(x - 4, y - 4, 9, 8, 0x8a8a94);
+        gfx_text(x - 3, y - 4, "E", 0xffffff);
+        return;
+    }
     uint32_t c = b == 'A' ? 0x30b030 : b == 'B' ? 0xd03030 : b == 'X' ? 0x3060e0 : 0xe0b020;
     int i, j;
     for (j = -5; j <= 5; j++)
@@ -1658,7 +1666,7 @@ static void draw_big_map(void)
     gfx_rect(4, SH - 23, 5, 5, 0xff9020);
     gfx_text_shadow(4, SH - 14, "  Garland", 0xffb030);
     gfx_rect(4, SH - 13, 5, 5, 0xffb030);
-    gfx_text_shadow(SW - 84, SH - 14, "BACK: close", 0xc0c0c0);
+    gfx_text_shadow(SW - 84, SH - 14, KP("   M: close", "BACK: close"), 0xc0c0c0);
 }
 
 static void draw_hud(void)
@@ -1694,9 +1702,10 @@ static void draw_hud(void)
     draw_radar();
 
     if (tut_step < 3 && day == 1) {
-        const char *h = tut_step == 0 ? (tut_t < 6 ? "Hold RT to drive, L-stick to steer" : "Stop by the green diamond, press A")
+        const char *h = tut_step == 0 ? (tut_t < 6 ? KP("Hold W / Up to drive, A D to steer", "Hold RT to drive, L-stick to steer")
+                                                 : KP("Stop by the green diamond, press Enter", "Stop by the green diamond, press A"))
                       : tut_step == 1 ? "Follow the arrow to the red beam!"
-                      : "X = horn for cows. Pay rent by 22:00!";
+                      : KP("H = horn for cows. Pay rent by 22:00!", "X = horn for cows. Pay rent by 22:00!");
         int w = gfx_text_width(h, 1) + 6;
         int hx = (SW - w) / 2;
         gfx_rect_blend(hx, 70, w, 11, 0x203060, 200);
@@ -1873,7 +1882,7 @@ static void draw_title(void)
         snprintf(b, sizeof(b), i == menu_sel ? "> %s <" : "%s", items[i]);
         text_center(112 + i * 13, b, c, 1);
     }
-    if (((int)(tsec * 2)) & 1) text_center(150, "Press A", 0xffffff, 1);
+    if (((int)(tsec * 2)) & 1) text_center(150, KP("Press Enter", "Press A"), 0xffffff, 1);
     gfx_text_shadow(4, SH - 10, "Free60 libxenon homebrew", 0x909090);
 }
 
@@ -1881,25 +1890,32 @@ static void draw_help(void)
 {
     draw_panel(10, 6, SW - 20, SH - 12);
     text_center(10, "HOW TO PLAY", 0xffd040, 1);
+    static const char *klines[] = {
+        "W/Up go     S/Down brake/reverse",
+        "A D steer   Space handbrake drift",
+        "Enter pick up/drop/refuel/garage",
+        "H horn (scares cows)  C camera",
+        "JLIK look  M map  Q/R radio",
+    };
     static const char *lines[] = {
-        "RT  accelerate        LT  brake / reverse",
-        "L-stick steer         B   handbrake drift",
-        "A   pick up / drop / refuel / garage",
-        "X   HORN (scares cows!)  Y  camera",
-        "R-stick look   BACK map   LB/RB radio",
+        "RT go       LT brake / reverse",
+        "L-stick steer  B handbrake drift",
+        "A  pick up/drop/refuel/garage",
+        "X horn (scares cows)  Y camera",
+        "R-stick look  BACK map  LB/RB radio",
         "",
-        "Pick up passengers (floating diamonds),",
-        "drive them to the red beam. Be quick for",
-        "tips. Near misses, drifts, airtime and",
-        "two-wheeling fill the tip jar -- but",
-        "Aunty-ji hates stunts! Don't hit cows.",
-        "Pay the auto rent each night. Upgrade at",
-        "Pappu's Garage. Keep an eye on your CNG!",
+        "Pick up passengers (diamonds) and",
+        "drive them to the red beam. Be",
+        "quick for tips. Near misses, drifts",
+        "and airtime fill the tip jar, but",
+        "Aunty-ji hates stunts! Avoid cows.",
+        "Pay the rent nightly. Upgrade at",
+        "Pappu's Garage. Watch your CNG!",
     };
     int i;
     for (i = 0; i < (int)(sizeof(lines) / sizeof(lines[0])); i++)
-        gfx_text(18, 24 + i * 10, lines[i], i < 5 ? 0xc0e0ff : 0xffffff);
-    text_center(SH - 18, "Press B to go back", 0xffff60, 1);
+        gfx_text(18, 22 + i * 10, (g_kbd_prompts && i < 5) ? klines[i] : lines[i], i < 5 ? 0xc0e0ff : 0xffffff);
+    text_center(SH - 18, KP("Press Enter to go back", "Press B to go back"), 0xffff60, 1);
 }
 
 typedef struct { const char *name; int *lvl; int max; int cost[3]; const char *desc; } Upg;
@@ -1970,7 +1986,7 @@ static void draw_shop(void)
         if (i == menu_sel) gfx_rect_blend(18, 34 + i * 11, SW - 36, 10, 0xffb030, 60);
         gfx_text(22, 35 + i * 11, b, c);
     }
-    text_center(SH - 18, "A: buy/apply   B: back to the road", 0xc0c0c0, 1);
+    text_center(SH - 18, KP("Enter: buy/apply   Space: back to road", "A: buy/apply   B: back to the road"), 0xc0c0c0, 1);
 }
 
 static void update_dayend(void)
@@ -2018,7 +2034,7 @@ static void draw_dayend(void)
     snprintf(b, sizeof(b), "Auto rent due:  %s", m);
     gfx_text(44, 105, b, money >= rent_due() ? 0xffff80 : 0xff6060);
     if (money < rent_due()) gfx_text(44, 118, strikes ? "Can't pay... last chance used!" : "Can't pay! You'll get a strike.", 0xff6060);
-    text_center(SH - 30, "Press A to pay & sleep", 0xffff60, 1);
+    text_center(SH - 30, KP("Press Enter to pay & sleep", "Press A to pay & sleep"), 0xffff60, 1);
 }
 
 static void draw_gameover(void)
@@ -2036,7 +2052,7 @@ static void draw_gameover(void)
     text_center(96, b, 0xffd060, 1);
     snprintf(b, sizeof(b), "Cows bumped: %d", total_cows);
     text_center(107, b, 0xffa0a0, 1);
-    text_center(SH - 36, "Press A for title", 0xffff60, 1);
+    text_center(SH - 36, KP("Press Enter for title", "Press A for title"), 0xffff60, 1);
 }
 
 static void draw_pause(void)
